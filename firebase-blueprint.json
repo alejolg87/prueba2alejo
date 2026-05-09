@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Task": {
+      "title": "Task",
+      "description": "A single piece of work assigned to a team member.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the task." },
+        "description": { "type": "string", "description": "Detailed description of the task." },
+        "status": { "type": "string", "enum": ["pending", "in-progress", "completed"], "description": "Current status of the task." },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"], "description": "Priority level of the task." },
+        "assigneeId": { "type": "string", "description": "The ID of the team member assigned to this task." },
+        "dueDate": { "type": "string", "format": "date-time", "description": "Optional deadline for the task." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of last update." }
+      },
+      "required": ["title", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "Team Member",
+      "description": "A person in the organization.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the member." },
+        "email": { "type": "string", "format": "email", "description": "Email address of the member." },
+        "role": { "type": "string", "description": "Job title or role in the team." },
+        "avatar": { "type": "string", "description": "URL to the member's profile image." },
+        "status": { "type": "string", "enum": ["active", "away", "offline"], "description": "Current availability status." },
+        "bio": { "type": "string", "description": "Short biography." }
+      },
+      "required": ["name", "email", "role", "status"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "A log item for changes in the system.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "description": "Type of activity (e.g., task_created, task_completed)." },
+        "message": { "type": "string", "description": "Human-readable description of the activity." },
+        "userId": { "type": "string", "description": "ID of the user who performed the action." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the activity occurred." },
+        "relatedId": { "type": "string", "description": "ID of the related entity (e.g., taskId)." }
+      },
+      "required": ["type", "message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "tasks": {
+      "schema": "Task",
+      "description": "Main collection of tasks."
+    },
+    "members": {
+      "schema": "TeamMember",
+      "description": "Main collection of team members."
+    },
+    "activities": {
+      "schema": "Activity",
+      "description": "Collection of recent activity logs."
+    }
+  }
+}
